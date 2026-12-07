@@ -188,7 +188,9 @@ public class cadastroVIEW extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new cadastroVIEW().setVisible(true);
+                cadastroVIEW tela = new cadastroVIEW();
+        tela.setLocationRelativeTo(null);
+        tela.setVisible(true);
             }
         });
     }
