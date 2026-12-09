@@ -140,6 +140,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        try {
         ProdutosDTO produto = new ProdutosDTO();
         String nome = cadastroNome.getText();
         String valor = cadastroValor.getText();
@@ -149,7 +150,22 @@ public class cadastroVIEW extends javax.swing.JFrame {
         produto.setStatus(status);
         
         ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
+       boolean cadastrou = produtodao.cadastrarProduto(produto);
+
+        if (cadastrou) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Cadastro realizado com sucesso!");
+            cadastroNome.setText("");
+            cadastroValor.setText("");
+            cadastroNome.requestFocus();
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(null, "Não foi possível realizar o cadastro.");
+        }
+    } catch (NumberFormatException ex) {
+        javax.swing.JOptionPane.showMessageDialog(null, "Digite um valor numérico válido.");
+        }
+
+    
+
         
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
