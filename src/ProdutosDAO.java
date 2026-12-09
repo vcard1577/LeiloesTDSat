@@ -83,10 +83,46 @@ public class ProdutosDAO {
                 // ignora erro ao fechar recurso
             }
         }
-
         return listagem;
+        
    }
+            public void venderProduto(int id) {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ?";
+        conn = new conectaDAO().connectDB();
+
+        if (conn == null) {
+            return;
+        }
+
+        try {
+            prep = conn.prepareStatement(sql);
+            prep.setInt(1, id);
+            int linhasAfetadas = prep.executeUpdate();
+
+            if (linhasAfetadas > 0) {
+                JOptionPane.showMessageDialog(null, "Produto vendido com sucesso!");
+            } else {
+                JOptionPane.showMessageDialog(null, "Produto com ID " + id + " não encontrado.");
+            }
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(null, "Erro ao vender produto: " + erro.getMessage());
+        } finally {
+            try {
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (Exception e) {
+                // ignora erro ao fechar recurso
+            }
+        }
+            }
 }
+        
+    
+        
+
+        
+   
+
     
 
         
