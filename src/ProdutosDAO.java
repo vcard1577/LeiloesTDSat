@@ -91,6 +91,7 @@ public class ProdutosDAO {
         conn = new conectaDAO().connectDB();
 
         if (conn == null) {
+            JOptionPane.showMessageDialog(null, "Erro de conexão com o banco de dados.");
             return;
         }
 
@@ -114,7 +115,7 @@ public class ProdutosDAO {
                 // ignora erro ao fechar recurso
             }
         }
-            }
+           }
 
    
    
